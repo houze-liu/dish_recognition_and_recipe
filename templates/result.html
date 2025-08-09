@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>菜品识别结果</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1>菜品识别结果</h1>
+    </header>
+    <div class="container">
+        <div class="result-section">
+            <div class="section-title">识别到的菜品:</div>
+            <h2>{{ result.dish_name }}</h2>
+        </div>
+        
+        {% if result.recipe and result.recipe.foodMenu and result.recipe.foodMenu|length > 0 %}
+            {% set menu = result.recipe.foodMenu[0] %}
+            
+            <div class="result-section">
+                <div class="section-title">菜品介绍:</div>
+                <p>{{ menu.intro }}</p>
+            </div>
+            
+            <div class="result-section">
+                <div class="section-title">制作步骤:</div>
+                {% for step in menu.steps %}
+                    <div class="step-card">
+                        <span class="step-number">{{ step.index }}</span>
+                        <strong>{{ step.content }}</strong>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="result-section">
+                <p>未找到相关食谱信息</p>
+            </div>
+        {% endif %}
+        
+        <a href="/" class="back-btn"><i class="fas fa-arrow-left"></i> 返回上传</a>
+    </div>
+</body>
+</html>

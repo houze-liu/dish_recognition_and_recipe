@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>菜品识别与食谱生成</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1>菜品识别与食谱生成</h1>
+        <p style="color: #666;">上传图片，识别菜品并获取详细食谱</p>
+    </header>
+    <div class="container">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash-message">
+                    {{ messages[0] }}
+                </div>
+            {% endif %}
+        {% endwith %}
+        <form class="upload-form" method="post" action="/upload" enctype="multipart/form-data">
+            <div class="file-input-container">
+                <input type="file" name="file" class="file-input" accept="image/*" required>
+                <label for="file" class="file-input-label">
+                    <i class="fas fa-utensils file-input-icon"></i>
+                    <span class="file-input-text">点击或拖拽图片到此处上传</span>
+                </label>
+            </div>
+            <button type="submit" class="btn">上传并识别</button>
+        </form>
+    </div>
+</body>
+</html>
